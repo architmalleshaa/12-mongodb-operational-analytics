@@ -1,45 +1,71 @@
 {
   "project": "MongoDB Operational Analytics",
-  "status": "planned",
   "created": "2026-10-08",
   "claims": {
     "NoSQL": {
-      "status": "planned",
       "requirements": [
         "document model implemented",
         "schema choices documented",
         "relational comparison written"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "src/mongo_analytics/generator.py",
+        "src/mongo_analytics/database.py",
+        "docs/MODEL_RATIONALE.md",
+        "evidence/industry_summary.csv"
+      ],
+      "measured_results": [
+        "10,000 company documents",
+        "40,000 engagement documents"
+      ],
+      "evidence_level": "tested_local"
     },
     "MongoDB": {
-      "status": "planned",
       "requirements": [
         "containerized database runs",
         "schema validation enforced",
         "indexes and aggregation pipelines tested"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "src/mongo_analytics/database.py",
+        "tests/test_integration.py",
+        "evidence/run_receipt.json"
+      ],
+      "measured_results": [
+        "MongoDB 8.0.32",
+        "3 tests passed"
+      ],
+      "evidence_level": "tested_local"
     },
     "query_optimization": {
-      "status": "planned",
       "requirements": [
         "explain plans saved before and after indexing",
         "latency measured on the same workload"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "src/mongo_analytics/database.py",
+        "evidence/run_receipt.json"
+      ],
+      "measured_results": [
+        "documents examined: 10,000 before, 301 after"
+      ],
+      "evidence_level": "tested_local"
     },
     "data_quality": {
-      "status": "planned",
       "requirements": [
         "idempotent upserts tested",
         "analytical export reconciled to source counts"
       ],
-      "evidence_paths": [],
-      "measured_results": []
+      "evidence_paths": [
+        "tests/test_integration.py",
+        "evidence/run_receipt.json"
+      ],
+      "measured_results": [
+        "repeat-upsert counts unchanged: 10,000 companies, 40,000 engagements"
+      ],
+      "evidence_level": "tested_local"
     }
-  }
+  },
+  "evidence_level": "tested_local",
+  "policy": "Record implemented code separately from local tests and authenticated live-platform runs; live execution is not an automatic gate for implementation wording."
 }

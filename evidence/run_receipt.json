@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-10-09T03:28:15.726247+00:00",
+  "mongodb_version": "8.0.32",
+  "counts_before_repeat_upsert": {
+    "companies": 10000,
+    "engagements": 40000
+  },
+  "counts_after_repeat_upsert": {
+    "companies": 10000,
+    "engagements": 40000
+  },
+  "idempotent_reconciliation": true,
+  "lookup_without_compound_index": {
+    "matched": 301,
+    "median_ms": 2.1708,
+    "total_docs_examined": 10000,
+    "total_keys_examined": 0,
+    "winning_stage": "COLLSCAN"
+  },
+  "lookup_with_compound_index": {
+    "matched": 301,
+    "median_ms": 2.3843,
+    "total_docs_examined": 301,
+    "total_keys_examined": 301,
+    "winning_stage": "FETCH"
+  },
+  "index_reduced_documents_examined": true,
+  "industry_groups": 5
+}

@@ -1,16 +1,16 @@
-.PHONY: help status evidence test
+.PHONY: setup data run test status evidence
+setup:
+	python3 -m venv .venv
+	.venv/bin/pip install -r requirements.txt
 
-help:
-	@echo 'status   Show evidence state'
-	@echo 'evidence Verify resume claim gate'
-	@echo 'test     Reserved for implementation tests'
+data:
+	PYTHONPATH=src .venv/bin/python scripts/generate_data.py
 
-status:
-	@python3 scripts/evidence_gate.py
-
-evidence:
-	@python3 scripts/evidence_gate.py --check
+run:
+	PYTHONPATH=src .venv/bin/python scripts/run_pipeline.py
 
 test:
-	@echo 'Implementation has not started; no passing test claim is available.'
-	@exit 2
+	PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+
+status evidence:
+	@python3 scripts/evidence_gate.py

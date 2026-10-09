@@ -3,17 +3,16 @@
 An independent portfolio project built with public or generated data to develop
 hands-on skills. It is not employer work and contains no employer data.
 
-**Status:** Planned. Scaffold and evidence gates created on 2026-10-08.
-Nothing in this repository is resume-ready until evidence.json marks the
-corresponding claim verified.
+**Status:** Implemented and tested locally on 2026-10-08 against MongoDB 8.0.32.
+The evidence file distinguishes implemented code, local tests and live-platform verification.
 
 ## Purpose
 
 Build an access-pattern-driven MongoDB operational store for generated company, contact and engagement data, then reconcile an analytical export.
 
-## Intended deliverables
+## Delivered
 
-- Docker-based MongoDB environment with generated data
+- Reproducible local MongoDB environment with generated data
 - Document model and access-pattern rationale
 - Schema validation, compound indexes and aggregation pipelines
 - Idempotent load and reconciliation tests
@@ -21,15 +20,14 @@ Build an access-pattern-driven MongoDB operational store for generated company, 
 
 ## Evidence status
 
-| Intended claim | Status | Completion requirements |
+| Claim | Evidence level | Evidence |
 |---|---|---|
-| NoSQL | planned | document model implemented, schema choices documented, relational comparison written |
-| MongoDB | planned | containerized database runs, schema validation enforced, indexes and aggregation pipelines tested |
-| query_optimization | planned | explain plans saved before and after indexing, latency measured on the same workload |
-| data_quality | planned | idempotent upserts tested, analytical export reconciled to source counts |
+| NoSQL | tested_local | nested company/contact documents plus separate engagement events and aggregation output |
+| MongoDB | tested_local | MongoDB 8.0.32, JSON Schema validation, compound indexes and integration tests |
+| query_optimization | tested_local | explain plans reduced documents examined from 10,000 to 301 for the fixed lookup |
+| data_quality | tested_local | repeat upsert preserved 10,000 company and 40,000 engagement records |
 
-Run make status to display the evidence state. Make evidence must remain closed
-until implementation, tests, measurements and evidence paths are complete.
+Run `make test`, `make run`, or `make evidence`. Measured results are in `evidence/run_receipt.json`; the implementation does not require a hosted MongoDB account.
 
 ## Delivery method
 
