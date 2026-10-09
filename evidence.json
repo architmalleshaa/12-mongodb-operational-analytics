@@ -44,10 +44,13 @@
       ],
       "evidence_paths": [
         "src/mongo_analytics/database.py",
-        "evidence/run_receipt.json"
+        "evidence/run_receipt.json",
+        "evidence/scale_recovery_receipt.json"
       ],
       "measured_results": [
-        "documents examined: 10,000 before, 301 after"
+        "50,000-company scale test",
+        "documents examined reduced 96.99%: 50,000 before, 1,506 after",
+        "median lookup latency reduced from 3.7866 ms to 1.1417 ms"
       ],
       "evidence_level": "tested_local"
     },
@@ -62,6 +65,23 @@
       ],
       "measured_results": [
         "repeat-upsert counts unchanged: 10,000 companies, 40,000 engagements"
+      ],
+      "evidence_level": "tested_local"
+    },
+    "backup_recovery": {
+      "requirements": [
+        "backup created from an isolated generated-data database",
+        "database loss deliberately simulated",
+        "documents and indexes reconciled after restore"
+      ],
+      "evidence_paths": [
+        "scripts/run_scale_recovery.py",
+        "evidence/scale_recovery_receipt.json"
+      ],
+      "measured_results": [
+        "250,000 documents backed up",
+        "50,000 companies and 200,000 engagements restored",
+        "compound indexes restored and verified"
       ],
       "evidence_level": "tested_local"
     }

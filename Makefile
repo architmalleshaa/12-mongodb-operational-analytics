@@ -1,4 +1,4 @@
-.PHONY: setup data run test status evidence
+.PHONY: setup data run scale-recovery test status evidence
 setup:
 	python3 -m venv .venv
 	.venv/bin/pip install -r requirements.txt
@@ -8,6 +8,9 @@ data:
 
 run:
 	PYTHONPATH=src .venv/bin/python scripts/run_pipeline.py
+
+scale-recovery:
+	PYTHONPATH=src .venv/bin/python scripts/run_scale_recovery.py
 
 test:
 	PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v

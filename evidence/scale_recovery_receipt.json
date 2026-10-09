@@ -1,0 +1,53 @@
+{
+  "generated_at_utc": "2026-10-09T06:00:23.592870+00:00",
+  "mongodb_version": "8.0.32",
+  "scale": {
+    "companies": 50000,
+    "engagements": 200000,
+    "total_documents": 250000
+  },
+  "lookup_without_compound_index": {
+    "matched": 500,
+    "median_ms": 3.7866,
+    "total_docs_examined": 50000,
+    "total_keys_examined": 0,
+    "winning_stage": "COLLSCAN"
+  },
+  "lookup_with_compound_index": {
+    "matched": 500,
+    "median_ms": 1.1417,
+    "total_docs_examined": 1506,
+    "total_keys_examined": 1506,
+    "winning_stage": "FETCH"
+  },
+  "documents_examined_reduction_percent": 96.99,
+  "recovery": {
+    "method": "mongodump archive + database drop + mongorestore",
+    "isolated_generated_database": "portfolio_generated_recovery_evidence",
+    "compressed_archive_bytes": 5000609,
+    "counts_before_loss": {
+      "companies": 50000,
+      "engagements": 200000
+    },
+    "counts_after_drop": {
+      "companies": 0,
+      "engagements": 0
+    },
+    "counts_after_restore": {
+      "companies": 50000,
+      "engagements": 200000
+    },
+    "indexes_after_restore": {
+      "companies": [
+        "_id_",
+        "contact_email",
+        "industry_state_employees"
+      ],
+      "engagements": [
+        "_id_",
+        "company_timeline"
+      ]
+    },
+    "verified": true
+  }
+}

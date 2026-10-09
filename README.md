@@ -17,6 +17,7 @@ Build an access-pattern-driven MongoDB operational store for generated company, 
 - Schema validation, compound indexes and aggregation pipelines
 - Idempotent load and reconciliation tests
 - Explain-plan and latency comparison
+- Scale benchmark over 250,000 documents and destructive backup/restore recovery test
 
 ## Evidence status
 
@@ -24,10 +25,11 @@ Build an access-pattern-driven MongoDB operational store for generated company, 
 |---|---|---|
 | NoSQL | tested_local | nested company/contact documents plus separate engagement events and aggregation output |
 | MongoDB | tested_local | MongoDB 8.0.32, JSON Schema validation, compound indexes and integration tests |
-| query_optimization | tested_local | explain plans reduced documents examined from 10,000 to 301 for the fixed lookup |
+| query_optimization | tested_local | 50,000-company benchmark reduced documents examined 96.99% and median lookup latency from 3.7866 ms to 1.1417 ms |
 | data_quality | tested_local | repeat upsert preserved 10,000 company and 40,000 engagement records |
+| backup_recovery | tested_local | `mongodump`, isolated generated database drop and `mongorestore` reconciled 250,000 documents and compound indexes |
 
-Run `make test`, `make run`, or `make evidence`. Measured results are in `evidence/run_receipt.json`; the implementation does not require a hosted MongoDB account.
+Run `make test`, `make run`, `make scale-recovery`, or `make evidence`. Measured results are in `evidence/run_receipt.json` and `evidence/scale_recovery_receipt.json`; the implementation does not require a hosted MongoDB account.
 
 ## Delivery method
 
